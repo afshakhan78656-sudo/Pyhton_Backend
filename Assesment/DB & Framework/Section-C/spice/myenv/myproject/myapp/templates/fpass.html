@@ -1,0 +1,72 @@
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/login.css' %}">
+
+<section class="login-section">
+
+    <div class="login-container">
+
+        <div class="login-left">
+
+            <span class="login-tag">WELCOME BACK</span>
+
+            <h1>Welcome<br>Back!</h1>
+
+            <p>
+                Login to your Spice Haven account and enjoy
+                delicious food with a simple and smooth ordering experience.
+            </p>
+
+            <div class="login-info">
+                <span>Fresh Food</span>
+                <span>Easy Ordering</span>
+                <span>Fast Service</span>
+            </div>
+
+        </div>
+
+        <div class="login-right">
+
+            <h2>Forget-Password</h2>
+
+            <p class="form-subtitle">
+                Enter your account details to continue.
+            </p>
+
+            {% if msg %}
+                <div class="alert alert-dark" role="alert">
+                    {{msg}}
+                </div>
+            {% endif %}
+
+            <form method="POST" action="{% url 'fpass' %}">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email"
+                           name="email"
+                           placeholder="Enter your Email"
+                           id="email"
+                           required>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    OTP-SEND
+                </button>
+
+            </form>
+
+            
+            
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

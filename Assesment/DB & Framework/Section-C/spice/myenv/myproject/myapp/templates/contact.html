@@ -1,0 +1,36 @@
+
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="abt-cont-box" id="heroSection">
+
+    <section class="contact-box" id="contact">
+
+        <div class="text-box">CONTACT</div>
+
+        <div class="text-content">
+            500 Terry Francine St.<br>
+            San Francisco CA 94158<br><br>
+
+            T: 123-456-7890<br><br>
+
+            <a href=#! target="_blank" rel="noopener noreferrer">INSTAGRAM</a><br>
+            <a href=#! target="_blank" rel="noopener noreferrer">FACEBOOK</a>
+        </div>
+
+        <div class="text-content2">
+            MON – FRI: 12PM – 10:30PM<br>
+            SAT – SUN: 11AM – 11PM<br><br>
+
+            <p>hello@spicehaven.com</p><br>
+
+            <a href="{% url 'myorders' %}">MY ORDERS</a>
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

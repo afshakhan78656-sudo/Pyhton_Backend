@@ -1,0 +1,74 @@
+
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="menu-hero" id="heroSection">
+    <video src="{% static 'videos/menu.mp4' %}" autoplay loop muted playsinline></video>
+    <div class="menu-hero-title">MENU</div>
+</div>
+
+<section class="menu-panel">
+
+    <div class="menu-images-row">
+        <div class="img-box">
+            <img src="{% static 'images/gallery-13.webp' %}" alt="Food">
+        </div>
+
+        <div class="img-box">
+            <img src="{% static 'images/gallery-10.webp' %}" alt="Food">
+        </div>
+
+        <div class="img-box">
+            <img src="{% static 'images/gallery-4.webp' %}" alt="Food">
+        </div>
+    </div>
+
+    <div class="menu-grid">
+
+        {% for category in categories %}
+
+        <div class="menu-category">
+
+            <h3>{{ category.category }}</h3>
+
+            {% for item in category.items %}
+
+            <div class="menu-row">
+
+                <div>
+                    <span class="dish-name">{{ item.name }}</span>
+                    <span class="dish-price">₹{{ item.price }}</span>
+                </div>
+
+                <form method="POST" action="{% url 'menu' %}">
+                    {% csrf_token %}
+
+                    <input type="hidden" name="name" value="{{ item.name }}">
+
+                    <input type="number" name="qty" value="1"
+                           min="1" max="20" required>
+
+                    <button type="submit" class="add-cart-btn">
+                        Add to Cart
+                    </button>
+                </form>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="menu-cart-link">
+        <a href="{% url 'mycart' %}">View My Cart</a>
+    </div>
+
+</section>
+
+{% endblock %}

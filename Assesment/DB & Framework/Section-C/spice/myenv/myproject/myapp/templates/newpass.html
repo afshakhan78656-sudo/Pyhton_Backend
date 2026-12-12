@@ -1,0 +1,77 @@
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/login.css' %}">
+
+<section class="login-section">
+
+    <div class="login-container">
+
+        <div class="login-left">
+
+            <span class="login-tag">WELCOME BACK</span>
+
+            <h1>Welcome<br>Back!</h1>
+
+            <p>
+                Login to your Spice Haven account and enjoy
+                delicious food with a simple and smooth ordering experience.
+            </p>
+
+            <div class="login-info">
+                <span>Fresh Food</span>
+                <span>Easy Ordering</span>
+                <span>Fast Service</span>
+            </div>
+
+        </div>
+
+        <div class="login-right">
+
+            <h2>New-Password</h2>
+
+            <p class="form-subtitle">
+                Enter your account details to continue.
+            </p>
+
+            {% if msg %}
+                <div class="alert alert-dark" role="alert">
+                    {{msg}}
+                </div>
+            {% endif %}
+
+            <form method="POST" action="{% url 'newpass' %}">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password"
+                            id="password"
+                           name="password"
+                           placeholder="Enter your password"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>New-Password</label>
+                    <input type="password"
+                            id="cpassword"
+                           name="cpassword"
+                           placeholder="Enter your new password"
+                           required>
+                </div>
+
+                <button type="submit" class="login-btn">
+                   Update-Password
+                </button>
+
+            </form>
+           
+
+    </div>
+
+</section>
+
+{% endblock %}

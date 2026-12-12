@@ -1,0 +1,178 @@
+
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/mycart.css' %}">
+
+<section class="mycart-section">
+
+    <div class="cart-heading">
+        <br><br><br>
+        <span>YOUR ORDER</span>
+        <h1>My Cart</h1>
+        <p>Review your favourite dishes before placing your order.</p>
+    </div>
+
+    {% if cart_items %}
+
+    <div class="cart-container">
+
+        <div class="cart-products">
+
+            {% for item in cart_items %}
+
+            <div class="cart-product">
+
+                <div class="cart-product-info">
+                    <h3>{{ item.name }}</h3>
+                    <p>₹{{ item.price }} per item</p>
+                    <p>Quantity: {{ item.qty }}</p>
+                </div>
+
+                <div class="cart-product-price">
+                    <h3>₹{{ item.subtotal }}</h3>
+
+                    <form method="POST" action="{% url 'mycart' %}">
+                        {% csrf_token %}
+
+                        <input type="hidden" name="action" value="remove">
+                        <input type="hidden" name="name" value="{{ item.name }}">
+
+                        <button type="submit" class="remove-btn">
+                            Remove
+                        </button>
+                    </form>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="cart-summary">
+
+            <h2>Order Summary</h2>
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span>₹{{ cart_total }}</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Delivery</span>
+                <span>Free</span>
+            </div>
+
+            <div class="summary-total">
+                <span>Total Amount</span>
+                <span>₹{{ cart_total }}</span>
+            </div>
+
+            {% if payment %}
+
+            <button type="button" id="rzp-button1"
+                    class="place-order-btn">
+                Proceed to Payment
+            </button>
+
+            {% endif %}
+
+            <a href="{% url 'menu' %}" class="continue-btn">
+                Continue Shopping
+            </a>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-cart">
+
+        <div class="empty-cart-icon">
+            <i class="fas fa-shopping-basket"></i>
+        </div>
+
+        <h2>Your Cart is Empty!</h2>
+
+        <p>You haven't added any delicious dishes yet.</p>
+
+        <a href="{% url 'menu' %}">
+            Explore Menu
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% if payment %}
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<form method="POST" action="{% url 'payment_success' %}" id="payment-form">
+    {% csrf_token %}
+
+    <input type="hidden" name="razorpay_payment_id" id="payment_id">
+    <input type="hidden" name="razorpay_order_id" id="order_id">
+    <input type="hidden" name="razorpay_signature" id="signature">
+</form>
+
+<script>
+
+var options = {
+
+    "key": "rzp_test_U4IveaBoNMsnHm",
+
+    "amount": "{{ payment.amount }}",
+
+    "currency": "INR",
+
+    "name": "Spice Haven",
+
+    "description": "Restaurant Food Order",
+
+    "order_id": "{{ payment.id }}",
+
+    "handler": function (response) {
+
+        document.getElementById('payment_id').value =
+            response.razorpay_payment_id;
+
+        document.getElementById('order_id').value =
+            response.razorpay_order_id;
+
+        document.getElementById('signature').value =
+            response.razorpay_signature;
+
+        document.getElementById('payment-form').submit();
+
+    },
+
+    "theme": {
+        "color": "#8B4513"
+    }
+
+};
+
+var rzp1 = new Razorpay(options);
+
+rzp1.on('payment.failed', function (response) {
+    alert("Payment Failed! Please try again.");
+});
+
+document.getElementById('rzp-button1').onclick = function(e) {
+    rzp1.open();
+    e.preventDefault();
+};
+
+</script>
+
+{% endif %}
+
+{% endblock %}

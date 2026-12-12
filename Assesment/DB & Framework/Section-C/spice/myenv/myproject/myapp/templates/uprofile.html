@@ -1,0 +1,100 @@
+
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/signup.css' %}">
+
+<section class="signup-section">
+
+    <div class="signup-container">
+
+        <div class="signup-left">
+            <span class="signup-tag">WELCOME TO SPICE HAVEN</span>
+
+            <h1>Manage Your<br>Profile</h1>
+
+            <p>
+                Update your personal details and profile picture
+                to keep your Spice Haven account up to date.
+            </p>
+
+            <div class="signup-info">
+                <span>Fresh Food</span>
+                <span>Easy Ordering</span>
+                <span>Fast Service</span>
+            </div>
+        </div>
+
+        <div class="signup-right">
+            <br><br>
+            <h2>My Profile</h2>
+            <p class="form-subtitle">Update your account details.</p>
+
+            {% if msg %}
+                <div class="alert alert-dark" role="alert">
+                    {{ msg }}
+                </div>
+            {% endif %}
+                
+            <form method="POST" enctype="multipart/form-data" action="{% url 'uprofile' %}">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" name="name"
+                           placeholder="Enter your full name"
+                           value="{{ user.name }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email"
+                           value="{{ user.email }}" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label>Mobile Number</label>
+                    <input type="tel" name="mobile"
+                           placeholder="Enter your mobile number"
+                           pattern="[0-9]{10}" maxlength="10"
+                           value="{{ user.mobile }}" required>
+                </div>
+
+                <div class="form-group">
+                <label>Current Profile Picture</label>
+
+                {% if user.profile %}
+                <div class="current-profile">
+                    <img src="{{ user.profile.url }}"
+                        alt="Profile Picture"
+                        class="profile-preview">
+                </div>
+                {% else %}
+                    <p>No profile picture uploaded.</p>
+                {% endif %}
+
+    <label>Change Profile Picture</label>
+    <input type="file" name="profile" accept="image/*">
+</div>
+
+                <br>
+
+                <a href="{% url 'changepass' %}">Change Password</a>
+
+                <br><br>
+
+                <button type="submit" class="signup-btn">
+                    Update Profile
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

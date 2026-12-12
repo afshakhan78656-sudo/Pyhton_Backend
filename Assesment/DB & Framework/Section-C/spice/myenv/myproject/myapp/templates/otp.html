@@ -1,0 +1,68 @@
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/login.css' %}">
+
+<section class="login-section">
+
+    <div class="login-container">
+
+        <div class="login-left">
+
+            <span class="login-tag">WELCOME BACK</span>
+
+            <h1>Welcome<br>Back!</h1>
+
+            <p>
+                Login to your Spice Haven account and enjoy
+                delicious food with a simple and smooth ordering experience.
+            </p>
+
+            <div class="login-info">
+                <span>Fresh Food</span>
+                <span>Easy Ordering</span>
+                <span>Fast Service</span>
+            </div>
+
+        </div>
+
+        <div class="login-right">
+
+            <h2>OTP Verification</h2>
+
+            <p class="form-subtitle">
+                Enter your account details to continue.
+            </p>
+
+            {% if msg %}
+                <div class="alert alert-dark" role="alert">
+                    {{msg}}
+                </div>
+            {% endif %}
+
+            <form method="POST" action="{% url 'otp' %}">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label>Enter OTP </label>
+                    <input type="number" name="uotp"
+                           placeholder="Enter your OTP"
+                           required>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Submit
+                </button>
+
+            </form>
+
+           
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

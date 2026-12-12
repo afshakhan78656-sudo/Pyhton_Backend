@@ -1,0 +1,146 @@
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/myorders.css' %}">
+
+<div class="orders-page">
+
+    <!-- Hero Section -->
+    <section class="orders-hero">
+        <div class="orders-hero-content">
+            <span class="hero-tag">SPICE HAVEN</span>
+            <h1>Your Orders</h1>
+            <p>Every order tells a delicious story.</p>
+        </div>
+    </section>
+
+    <!-- Main Section -->
+    <section class="orders-container">
+
+        <div class="orders-heading">
+            <div>
+                <span class="section-tag">YOUR ACCOUNT</span>
+                <h2>Order History</h2>
+                <p>All your delicious moments, in one place.</p>
+            </div>
+
+            <a href="{% url 'menu' %}" class="explore-btn">
+                Explore Menu <span>→</span>
+            </a>
+        </div>
+
+        {% if orders %}
+
+            <div class="orders-list">
+
+                {% for order in orders %}
+
+                    <div class="order-card">
+
+                        <!-- Order Header -->
+                        <div class="order-top">
+
+                            <div class="order-info">
+                                <div class="order-icon">🍽</div>
+
+                                <div>
+                                    <span class="order-label">ORDER NUMBER</span>
+                                    <h3>#{{ order.id }}</h3>
+                                    <p>{{ order.ttime|date:"d M Y, h:i A" }}</p>
+                                </div>
+                            </div>
+
+                            <div class="order-status">
+                                <span class="status-dot"></span>
+                                {{ order.status }}
+                            </div>
+
+                        </div>
+
+                        <div class="order-divider"></div>
+
+                        <!-- Order Items -->
+                        <div class="order-details">
+
+                            <h4>Order Summary</h4>
+
+                            {% for item in order.orderitem_set.all %}
+
+                                <div class="ordered-item">
+
+                                    <div class="item-left">
+                                        <div class="item-bullet"></div>
+
+                                        <div>
+                                            <h5>{{ item.menuitem.name }}</h5>
+                                            <p>Quantity: {{ item.qty }}</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="item-price">
+                                        ₹{{ item.price }}
+                                    </div>
+
+                                </div>
+
+                            {% empty %}
+
+                                <p class="no-items">
+                                    No items found in this order.
+                                </p>
+
+                            {% endfor %}
+
+                        </div>
+
+                        <!-- Footer -->
+                        <div class="order-footer">
+
+                            <div>
+                                <span class="total-label">TOTAL PAID</span>
+                                <h3>₹{{ order.total }}</h3>
+                            </div>
+
+                            <div class="paid-label">
+                                ✓ Order Placed
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <!-- Empty Orders -->
+            <div class="empty-orders">
+
+                <div class="empty-icon">🍽️</div>
+
+                <span class="empty-tag">NOTHING HERE YET</span>
+
+                <h2>Your table is waiting!</h2>
+
+                <p>
+                    You haven't placed any orders yet.
+                    Explore our delicious menu and make your first order.
+                </p>
+
+                <a href="{% url 'menu' %}" class="start-order-btn">
+                    Explore Our Menu <span>→</span>
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}
