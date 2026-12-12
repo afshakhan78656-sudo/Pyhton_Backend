@@ -25,3 +25,4 @@ print("Odd Count:",od)
 print("Even Sum:",evsum)
 print("Odd Sum:",odsum)
 print("Sum is:",sum)
+
