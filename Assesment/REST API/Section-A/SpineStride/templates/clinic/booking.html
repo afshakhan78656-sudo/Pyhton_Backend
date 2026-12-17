@@ -1,0 +1,115 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>Book Appointment - Spine & Stride</title>
+</head>
+<body>
+
+    <h1>Spine & Stride Physio</h1>
+    <h2>Book Your Appointment</h2>
+
+    {% if error %}
+        <p style="color:red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Select Patient:</label><br>
+        <select name="patient" required>
+            <option value="">Select Patient</option>
+            {% for patient in patients %}
+                <option value="{{ patient.id }}">
+                    {{ patient.name }} - {{ patient.mobile }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Rehab Type:</label><br>
+        <select name="rehab_type" id="rehab_type" required onchange="showServices()">
+            <option value="">Select Rehab Type</option>
+            <option value="pain">Pain Relief</option>
+            <option value="sports">Sports Rehab</option>
+            <option value="post_surgery">Post Surgery</option>
+        </select>
+
+        <br><br>
+
+        <label>Select Service:</label><br>
+        <select name="service_id" id="service_id" required>
+            <option value="">Select Service</option>
+        </select>
+
+        <br><br>
+
+        <label>Number of Sessions:</label><br>
+        <input type="number" name="sessions" min="1" required>
+
+        <br><br>
+
+        <label>Appointment Date:</label><br>
+        <input type="date" name="appointment_date" required>
+
+        <br><br>
+
+        <label>Home Visit:</label><br>
+        <select name="home_visit" required>
+            <option value="no">No</option>
+            <option value="yes">Yes</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Book Appointment</button>
+
+    </form>
+
+    <br>
+    <a href="{% url 'home' %}">Back to Home</a>
+
+    <script>
+        function showServices() {
+
+            let rehab = document.getElementById("rehab_type").value;
+            let service = document.getElementById("service_id");
+
+            service.innerHTML = '<option value="">Select Service</option>';
+
+            let services = [];
+
+            if (rehab === "pain") {
+                services = [
+                    [101, "Neck & Back Relief"],
+                    [102, "Shoulder Relief"]
+                ];
+            }
+
+            else if (rehab === "sports") {
+                services = [
+                    [103, "Cricket Injury Rehab"],
+                    [104, "Runner's Knee Rehab"]
+                ];
+            }
+
+            else if (rehab === "post_surgery") {
+                services = [
+                    [105, "Knee Replacement Rehab"],
+                    [106, "Fracture Rehab"]
+                ];
+            }
+
+            services.forEach(function(item) {
+                let option = document.createElement("option");
+                option.value = item[0];
+                option.text = item[1];
+                service.add(option);
+            });
+        }
+    </script>
+
+</body>
+</html>

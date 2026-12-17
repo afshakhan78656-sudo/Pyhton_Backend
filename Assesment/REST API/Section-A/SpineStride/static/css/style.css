@@ -1,0 +1,173 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f8f9;
+    color: #263238;
+    padding: 30px;
+}
+
+h1 {
+    color: #087e8b;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #34495e;
+}
+
+p {
+    margin: 12px 0;
+}
+
+form {
+    background: white;
+    max-width: 550px;
+    margin: 25px auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #ccd5d8;
+    border-radius: 6px;
+}
+
+button {
+    background: #087e8b;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    background: #05616b;
+}
+
+a {
+    color: #087e8b;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Navigation Bar */
+.navbar {
+    background: #087e8b;
+    color: white;
+    padding: 18px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.navbar h2 {
+    color: white;
+    margin: 0;
+}
+
+.navbar a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+    background: #e0f4f3;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin: 20px 0 30px;
+}
+
+.main-btn, .second-btn {
+    display: inline-block;
+    padding: 13px 22px;
+    margin: 8px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.main-btn {
+    background: #087e8b;
+    color: white;
+}
+
+.second-btn {
+    background: white;
+    color: #087e8b;
+    border: 1px solid #087e8b;
+}
+
+/* Services */
+.services {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.service-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.service-card {
+    background: white;
+    width: 280px;
+    padding: 30px 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.10);
+}
+
+.service-card h2 {
+    color: #087e8b;
+    margin-bottom: 15px;
+}
+
+.service-card h3 {
+    color: #087e8b;
+    margin-top: 20px;
+}
+
+/* Footer */
+.footer {
+    background: #263238;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 30px;
+}
+
+.footer h2 {
+    color: white;
+}

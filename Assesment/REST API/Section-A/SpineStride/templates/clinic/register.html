@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>Patient Registration</title>
+</head>
+<body>
+
+    <h1>Patient Registration</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Patient Name:</label><br>
+        <input type="text" name="name" required><br><br>
+
+        <label>Mobile Number:</label><br>
+        <input type="text" name="mobile" maxlength="10" required><br><br>
+
+        <label>Email:</label><br>
+        <input type="email" name="email"><br><br>
+
+        <label>Address:</label><br>
+        <textarea name="address"></textarea><br><br>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <br>
+    <a href="{% url 'home' %}">Back to Home</a>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>Booking Successful</title>
+</head>
+<body>
+
+    <h1>Spine & Stride Physio</h1>
+
+    <h2>Appointment Booked Successfully!</h2>
+
+    <h3>Booking Details</h3>
+
+    <p><b>Patient Name:</b> {{ appointment.patient.name }}</p>
+
+    <p><b>Mobile:</b> {{ appointment.patient.mobile }}</p>
+
+    <p><b>Rehab Type:</b> {{ appointment.get_rehab_type_display }}</p>
+
+    <p><b>Service:</b> {{ appointment.get_service_id_display }}</p>
+
+    <p><b>Sessions:</b> {{ appointment.sessions }}</p>
+
+    <p><b>Appointment Date:</b> {{ appointment.appointment_date }}</p>
+
+    <p><b>Home Visit:</b>
+        {% if appointment.home_visit %}
+            Yes
+        {% else %}
+            No
+        {% endif %}
+    </p>
+
+    <h2>Total Amount: ₹{{ appointment.total_amount }}</h2>
+
+    <p>Status: {{ appointment.status }}</p>
+
+    <a href="{% url 'booking' %}">Book Another Appointment</a>
+
+    <br><br>
+
+    <a href="{% url 'home' %}">Go to Home</a>
+
+</body>
+</html>

@@ -1,0 +1,3 @@
+
+class InvalidBookingError(Exception):
+    pass

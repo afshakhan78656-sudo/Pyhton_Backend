@@ -1,0 +1,634 @@
+{
+  "info": {
+    "_postman_id": "d5b0b55a-2d73-4e7e-8f9a-7a7a9e6e2a01",
+    "name": "Suraksha Vaccination Centre - Q1 to Q11",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Q1 - Slots page 2",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/slots/?page=2",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "slots",
+            "?page=2"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "const d = pm.response.json();",
+              "pm.test('Page 2 has slots 3, 5, 6', () => { pm.expect(d.count).to.eql(6); pm.expect(d.next).to.eql(null); pm.expect(d.results.map(x => x.id)).to.eql([3,5,6]); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Q2 - Type 2 ordered by seats",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/slots/?type=2&ordering=-seats",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "slots",
+            "?type=2&ordering=-seats"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "const d = pm.response.json();",
+              "pm.test('Slots 2 and 5', () => pm.expect(d.results.map(x => x.id)).to.eql([2,5]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Q3 - Create Aman booking",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/bookings/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "bookings"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"slot\": 1,\n  \"name\": \"Aman\",\n  \"phone\": \"9876543210\",\n  \"qty\": 2,\n  \"home\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Created', () => pm.response.to.have.status(201));",
+              "const d = pm.response.json();",
+              "pm.test('Amount and seats', () => { pm.expect(d.id).to.eql(1); pm.expect(d.amount).to.eql('1800.00'); pm.expect(d.seats_left).to.eql(4); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Q4 - Create Bela booking",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/bookings/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "bookings"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"slot\": 2,\n  \"name\": \"Bela\",\n  \"phone\": \"9123456780\",\n  \"qty\": 2,\n  \"home\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Created', () => pm.response.to.have.status(201));",
+              "const d = pm.response.json();",
+              "pm.test('Amount and seats', () => { pm.expect(d.id).to.eql(2); pm.expect(d.amount).to.eql('3100.00'); pm.expect(d.seats_left).to.eql(3); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Q5 - Create Chirag booking",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/bookings/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "bookings"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"slot\": 3,\n  \"name\": \"Chirag\",\n  \"phone\": \"9876500011\",\n  \"qty\": 3,\n  \"home\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Created', () => pm.response.to.have.status(201));",
+              "const d = pm.response.json();",
+              "pm.test('Amount and seats', () => { pm.expect(d.id).to.eql(3); pm.expect(d.amount).to.eql('6750.00'); pm.expect(d.seats_left).to.eql(5); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Q6 - Not enough seats",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/bookings/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "bookings"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"slot\": 2,\n  \"name\": \"Disha\",\n  \"phone\": \"9988776655\",\n  \"qty\": 4,\n  \"home\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Bad request', () => pm.response.to.have.status(400));",
+              "pm.test('Seat error', () => pm.expect(pm.response.json().errors.non_field_errors[0]).to.eql('Only 3 seats left.'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Q7 - More than 4 people",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/bookings/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "bookings"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"slot\": 6,\n  \"name\": \"Esha\",\n  \"phone\": \"9988776655\",\n  \"qty\": 5,\n  \"home\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Bad request', () => pm.response.to.have.status(400));",
+              "pm.test('Limit error', () => pm.expect(pm.response.json().errors.non_field_errors[0]).to.eql('At most 4 people per booking.'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Q8 - Invalid phone",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/bookings/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "bookings"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"slot\": 1,\n  \"name\": \"Farhan\",\n  \"phone\": \"12345\",\n  \"qty\": 1,\n  \"home\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Bad request', () => pm.response.to.have.status(400));",
+              "pm.test('Phone error', () => pm.expect(pm.response.json().errors.phone[0]).to.eql('Enter a 10-digit mobile number.'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Q9a - Bookings without token (expect 401)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/bookings/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "bookings"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Unauthorized', () => pm.response.to.have.status(401));",
+              "pm.test('Authentication message', () => pm.expect(pm.response.json().errors.detail).to.eql('Authentication credentials were not provided.'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Q9b - Get staff token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/token/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "token"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"staff_demo\",\n  \"password\": \"Suraksha@123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Token created', () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set('token', pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Q9c - Bookings with token",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/bookings/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "bookings"
+          ]
+        },
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "key",
+              "value": "Authorization",
+              "type": "string"
+            },
+            {
+              "key": "value",
+              "value": "Token {{token}}",
+              "type": "string"
+            },
+            {
+              "key": "in",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Bookings allowed', () => pm.response.to.have.status(200));",
+              "pm.test('Three bookings', () => pm.expect(pm.response.json().count).to.eql(3));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Q10a - Cancel booking 2",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/bookings/2/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "bookings",
+            "2"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"cancelled\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "key",
+              "value": "Authorization",
+              "type": "string"
+            },
+            {
+              "key": "value",
+              "value": "Token {{token}}",
+              "type": "string"
+            },
+            {
+              "key": "in",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Cancelled', () => pm.response.to.have.status(200));",
+              "pm.test('Status is cancelled', () => pm.expect(pm.response.json().status).to.eql('cancelled'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Q10b - Check slot 2 seats",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/slots/2/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "slots",
+            "2"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Slot found', () => pm.response.to.have.status(200));",
+              "pm.test('All 5 seats free', () => pm.expect(pm.response.json().seats_left).to.eql(5));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Q11 - Summary",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/summary/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "summary"
+          ]
+        },
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "key",
+              "value": "Authorization",
+              "type": "string"
+            },
+            {
+              "key": "value",
+              "value": "Token {{token}}",
+              "type": "string"
+            },
+            {
+              "key": "in",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Summary status 200', () => pm.response.to.have.status(200));",
+              "const d = pm.response.json();",
+              "pm.test('Summary values', () => { pm.expect(d.total).to.eql(8550); pm.expect(d.by_type).to.eql([{type:1,bookings:1,revenue:1800},{type:2,bookings:0,revenue:0},{type:3,bookings:1,revenue:6750}]); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

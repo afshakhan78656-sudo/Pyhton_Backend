@@ -1,0 +1,6 @@
+2026-12-12 14:02:39,950 - INFO - Booking error: Invalid mobile number
+2026-12-12 14:03:42,025 - INFO - Booking successful: happy, sports, Rs. 3240.0
+2026-12-12 14:04:46,421 - INFO - Booking successful: happy, post_surgery, Rs. 3400
+2026-12-12 14:05:50,307 - INFO - Booking error: Maximum 10 sessions allowed
+2026-12-17 12:06:26,593 - INFO - Booking error: Invalid mobile number
+2026-12-17 12:07:07,758 - INFO - Booking error: Invalid home visit choice
